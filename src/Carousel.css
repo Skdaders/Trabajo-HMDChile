@@ -1,0 +1,251 @@
+/* Carousel Container */
+.carousel-container {
+  width: 100%;
+  max-width: 100vw;
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  box-sizing: border-box;
+}
+
+.carousel-wrapper {
+  position: relative;
+  width: 100%;
+  height: 700px;
+  overflow: hidden;
+}
+
+/* Slides container */
+.carousel-slides {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s ease-in-out;
+}
+
+.carousel-slide {
+  min-width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.7) contrast(1.1);
+}
+
+/* Caption overlay */
+.carousel-caption {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 40px 30px;
+  text-align: center;
+  border-radius: 12px;
+  backdrop-filter: blur(5px);
+  max-width: 80%;
+}
+
+.carousel-caption h3 {
+  margin: 0 0 16px;
+  font-size: 36px;
+  font-weight: 800;
+  text-shadow: 0 3px 6px rgba(0, 0, 0, 0.7);
+  letter-spacing: 0.5px;
+}
+
+.carousel-caption p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+  opacity: 0.95;
+  font-weight: 500;
+}
+
+/* Navigation arrows */
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.carousel-arrow:hover {
+  background: rgba(0, 0, 0, 0.8);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-arrow-left {
+  left: 15px;
+}
+
+.carousel-arrow-right {
+  right: 15px;
+}
+
+/* Dots indicator */
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px 0;
+  background: #f8f9fa;
+}
+
+.carousel-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  background: #ccc;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.carousel-dot:hover {
+  background: #999;
+  transform: scale(1.2);
+}
+
+.carousel-dot.active {
+  background: #a51e1e;
+  transform: scale(1.3);
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .carousel-wrapper {
+    height: 650px;
+  }
+  
+  .carousel-caption {
+    padding: 35px 25px;
+    max-width: 85%;
+  }
+  
+  .carousel-caption h3 {
+    font-size: 32px;
+  }
+  
+  .carousel-caption p {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 768px) {
+  .carousel-container {
+    width: 100%;
+    margin: 0;
+  }
+  
+  .carousel-wrapper {
+    height: 600px;
+  }
+  
+  .carousel-caption {
+    padding: 30px 20px;
+    max-width: 90%;
+  }
+  
+  .carousel-caption h3 {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+  
+  .carousel-caption p {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  
+  .carousel-arrow {
+    width: 45px;
+    height: 45px;
+    font-size: 22px;
+  }
+  
+  .carousel-arrow-left {
+    left: 12px;
+  }
+  
+  .carousel-arrow-right {
+    right: 12px;
+  }
+  
+  .carousel-dots {
+    padding: 15px 0;
+  }
+  
+  .carousel-dot {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .carousel-wrapper {
+    height: 450px;
+  }
+  
+  .carousel-caption {
+    padding: 25px 15px;
+    max-width: 95%;
+  }
+  
+  .carousel-caption h3 {
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+  
+  .carousel-caption p {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  
+  .carousel-arrow {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+  
+  .carousel-arrow-left {
+    left: 10px;
+  }
+  
+  .carousel-arrow-right {
+    right: 10px;
+  }
+  
+  .carousel-dots {
+    padding: 12px 0;
+  }
+  
+  .carousel-dot {
+    width: 12px;
+    height: 12px;
+  }
+}
