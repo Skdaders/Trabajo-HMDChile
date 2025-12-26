@@ -55,7 +55,7 @@ function App() {
       <header className="topbar">
         <div className="brand">
           <a href="#/" className="brand-link">
-            <img src="/images/HMD-80.png" alt="HMD Service Chile" className="brand-logo-image" />
+            <img src="/images/HMD1080.png" alt="HMD Service Chile" className="brand-logo-image" />
           </a>
         </div>
         <nav className="nav">

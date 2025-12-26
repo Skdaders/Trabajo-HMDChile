@@ -62,12 +62,13 @@ header.topbar {
   height: 100%;
 }
 .brand-logo-image {
-  height: 110px;
+  height: 145px;
   width: auto;
-  max-width: 400px;
+  max-width: 300px;
   object-fit: contain;
   display: block;
-  margin: -15px 0;
+  margin: -45px 0;
+  margin-left: 0px;
 }
 .nav { display:flex; gap:12px; }
 .nav a { color:#eee; text-decoration:none; padding:10px 16px; border-radius:4px; background:#a51e1e; font-size:15px; }
@@ -150,8 +151,14 @@ header.topbar {
 .cert-container {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 24px;
+  gap: 12px;
   align-items: start;
+}
+.cert-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
 }
 .cert-main {
   display: flex;
@@ -171,11 +178,16 @@ header.topbar {
   grid-template-columns: 1fr;
   gap: 16px;
 }
+.cert-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
 .cert-card { 
   background:#fff; 
   border:2px solid #ddd; 
   border-radius:8px; 
-  padding: 16px;
+  padding: 29px;
   display:flex; 
   flex-direction:column; 
   align-items:center; 
@@ -184,10 +196,42 @@ header.topbar {
 }
 .cert-image {
   width: 100%;
-  max-width: 300px;
+  max-width: 350px;
   height: auto;
   object-fit: contain;
   margin-bottom: 12px;
+}
+.cert-image-humberto-hijo {
+  /* TAMAÑO - Modifica estos valores para cambiar el tamaño */
+  max-width: 1500px;      /* Ajusta este valor para cambiar el ancho (ej: 300px, 350px, 400px, 450px, 500px) */
+  width: auto;           /* Cambia a un valor fijo (ej: width: 500px;) para tamaño exacto */
+  height: auto;          /* Cambia a un valor fijo (ej: height: 600px;) para altura exacta */
+  min-width: 0px;
+  min-height: 0px;
+  
+  /* TAMAÑO ALTERNATIVO - Descomenta y usa estos si quieres tamaño fijo */
+  /* width: 500px; */
+  /* height: 600px; */
+  /* max-width: none; */
+  
+  /* CENTRADO Y POSICIÓN - Modifica estos valores */
+  display: block;
+  margin-left: auto;     /* Centra horizontalmente - cambia a 0px para desactivar */
+  margin-right: auto;    /* Centra horizontalmente - cambia a 0px para desactivar */
+  margin-top: -16px;      /* Mover arriba (valores negativos) o abajo (valores positivos) */
+  margin-bottom: 0px;    /* Espacio abajo */
+  
+  /* POSICIÓN MANUAL - Si margin-left/right auto no funciona, usa estos */
+  /* margin-left: 50px;   Mover a la derecha */
+  /* margin-left: -50px;  Mover a la izquierda */
+  
+  /* TRANSFORM - Para ajustes finos de posición */
+  transform: translate(1px, 10px); /* translate(X, Y) - X: izquierda(-) derecha(+), Y: arriba(-) abajo(+) */
+  
+  /* ESCALA - Para agrandar/achicar proporcionalmente */
+  /* transform: scale(1.2);  Agranda 20% */
+  /* transform: scale(0.8);  Achica 20% */
+  /* Puedes combinar: transform: translate(10px, 10px) scale(1.1); */
 }
 .cert-name {
   font-weight: 700;

@@ -7,7 +7,7 @@ export default function Nosotros() {
       <header className="topbar">
         <div className="brand">
           <a href="#/" className="brand-link">
-            <img src="/images/HMD-80.png" alt="HMD Service Chile" className="brand-logo-image" />
+            <img src="/images/HMD1080.png" alt="HMD Service Chile" className="brand-logo-image" />
           </a>
         </div>
         <nav className="nav">
@@ -33,8 +33,14 @@ export default function Nosotros() {
 
         <h3 className="section-subtitle">Certificaciones de nuestros empleados por la marca</h3>
         <div className="cert-container">
-          <div className="cert-main">
-            <img src="/images/certificados/Certificado-principal_1.png" alt="Certificado Principal" className="cert-main-image" />
+          <div className="cert-left">
+            <div className="cert-main">
+              <img src="/images/certificados/Certificado-principal_1.png" alt="Certificado Principal" className="cert-main-image" />
+            </div>
+            <div className="cert-card">
+              <img src="/images/certificados/certificado-humberto-hijo.png" alt="Certificado Humberto Hijo" className="cert-image cert-image-humberto-hijo" />
+              <div className="cert-name">Humberto Hijo</div>
+            </div>
           </div>
           <div className="cert-employees">
             <div className="cert-card">
