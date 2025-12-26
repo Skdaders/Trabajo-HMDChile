@@ -1,6 +1,8 @@
 import React from 'react';
 import './index.css';
 import Carousel from './Carousel';
+import Header from './Header';
+import ClientsCarousel from './ClientsCarousel';
 
 function App() {
   // Imágenes locales para el carrusel
@@ -50,20 +52,37 @@ function App() {
     { title: 'Servicio remoto', icon: '/images/iconos/iconos-3.png', description: 'Diagnóstico y soporte en línea mediante ConnectedCooking. Ofrecemos asistencia más rápida, integración tecnológica y mayor control de su cocina.' }
   ];
 
+  const clients = [
+    { 
+      src: '/images/clientes/solvtrans.jpg', 
+      alt: 'SÖLVTRANS',
+      name: 'SÖLVTRANS'
+    },
+    { 
+      src: '/images/clientes/Total_market.jpg', 
+      alt: 'Nestlé',
+      name: 'Nestlé'
+    },
+    { 
+      src: '/images/clientes/cerro tololo logo.jpg', 
+      alt: 'Cerro Tololo',
+      name: 'Cerro Tololo'
+    },
+    { 
+      src: '/images/clientes/Rivas_food.png', 
+      alt: 'Rivas Food',
+      name: 'Rivas Food'
+    },
+    { 
+      src: '/images/clientes/nomades_foods_logo.jpg', 
+      alt: 'Nomades Foods',
+      name: 'Nomades Foods'
+    }
+  ];
+
   return (
     <div className="page">
-      <header className="topbar">
-        <div className="brand">
-          <a href="#/" className="brand-link">
-            <img src="/images/HMD1080.png" alt="HMD Service Chile" className="brand-logo-image" />
-          </a>
-        </div>
-        <nav className="nav">
-          <a href="#/">Inicio</a>
-          <a href="#/nosotros">Nosotros</a>
-          <a href="#/contacto" className="btn">Contacto</a>
-        </nav>
-      </header>
+      <Header />
 
       <section className="hero" id="inicio">
         <Carousel 
@@ -124,12 +143,12 @@ function App() {
       {/* Clientes */}
       <section className="clients">
         <h3 className="section-heading">Algunos de nuestros clientes</h3>
-        <div className="clients-grid">
-          <div className="client-logo">SÖLVTRANS</div>
-          <div className="client-logo">Nestlé</div>
-          <div className="client-logo">Cerro Tololo</div>
-          <div className="client-logo">Rivas Food</div>
-        </div>
+        <ClientsCarousel 
+          clients={clients}
+          autoPlay={true}
+          interval={4000}
+          itemsPerSlide={3}
+        />
       </section>
 
       <footer className="footer" id="contacto">

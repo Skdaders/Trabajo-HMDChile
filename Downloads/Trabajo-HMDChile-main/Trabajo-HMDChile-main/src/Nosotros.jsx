@@ -1,21 +1,11 @@
 import React from 'react';
 import './index.css';
+import Header from './Header';
 
 export default function Nosotros() {
   return (
     <div className="page">
-      <header className="topbar">
-        <div className="brand">
-          <a href="#/" className="brand-link">
-            <img src="/images/HMD1080.png" alt="HMD Service Chile" className="brand-logo-image" />
-          </a>
-        </div>
-        <nav className="nav">
-          <a href="#/">Inicio</a>
-          <a href="#/nosotros">Nosotros</a>
-          <a href="#/contacto" className="btn">Contacto</a>
-        </nav>
-      </header>
+      <Header />
 
       <section className="who">
         <h2 className="section-title">Quienes somos:</h2>
@@ -33,37 +23,39 @@ export default function Nosotros() {
 
         <h3 className="section-subtitle">Certificaciones de nuestros empleados por la marca</h3>
         <div className="cert-container">
-          <div className="cert-left">
+          <div className="cert-main-wrapper">
             <div className="cert-main">
-              <img src="/images/certificados/Certificado-principal_1.png" alt="Certificado Principal" className="cert-main-image" />
-            </div>
-            <div className="cert-card">
-              <img src="/images/certificados/certificado-humberto-hijo.png" alt="Certificado Humberto Hijo" className="cert-image cert-image-humberto-hijo" />
-              <div className="cert-name">Humberto Hijo</div>
+              <img src="/images/certificados/Certificado-principal_1.png" alt="Certificado Principal RATIONAL" className="cert-main-image" />
             </div>
           </div>
-          <div className="cert-employees">
+          <div className="cert-employees-grid">
             <div className="cert-card">
               <img src="/images/certificados/certificado-tomas_1.png" alt="Certificado Tomás" className="cert-image" />
-              <div className="cert-name">Tomás</div>
             </div>
             <div className="cert-card">
               <img src="/images/certificados/certificado-humberto.png" alt="Certificado Humberto" className="cert-image" />
-              <div className="cert-name">Humberto</div>
+            </div>
+            <div className="cert-card">
+              <img src="/images/certificados/certificado-humberto-hijo.png" alt="Certificado Humberto Hijo" className="cert-image" />
+
             </div>
             <div className="cert-card">
               <img src="/images/certificados/certificado-henry.png" alt="Certificado Henry" className="cert-image" />
-              <div className="cert-name">Henry</div>
+
             </div>
           </div>
         </div>
 
-        <div className="founder-note">Fundador de HMD junto a Reprecentantes de Rational y True</div>
-        <div className="photo-grid">
-          <div className="photo">
-            <img src="/images/reprecentante de rational y true/reprecentante-rational.png" alt="Representante de Rational" className="photo-image" />
+        <div className="founder-section">
+          <h3 className="founder-title">Fundador de HMD junto a Representantes de Rational y True</h3>
+          <div className="photo-grid">
+            <div className="photo">
+              <img src="/images/reprecentante de rational y true/reprecentante-rational.png" alt="Representante de Rational" className="photo-image" />
+            </div>
+            <div className="photo">
+              <img src="/images/reprecentante de rational y true/IMG-20251014-WA0068.jpg" alt="Fundador de HMD con Representantes" className="photo-image" />
+            </div>
           </div>
-          <div className="photo" />
         </div>
 
         <div className="collaborators">

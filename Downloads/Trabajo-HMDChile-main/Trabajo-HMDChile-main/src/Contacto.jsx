@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import './index.css';
+import Header from './Header';
 
 export default function Contacto() {
   const [formData, setFormData] = useState({
@@ -122,18 +123,7 @@ export default function Contacto() {
 
   return (
     <div className="page">
-      <header className="topbar">
-        <div className="brand">
-          <a href="#/" className="brand-link">
-            <img src="/images/HMD1080.png" alt="HMD Service Chile" className="brand-logo-image" />
-          </a>
-        </div>
-        <nav className="nav">
-          <a href="#/">Inicio</a>
-          <a href="#/nosotros">Nosotros</a>
-          <a href="#/contacto" className="btn">Contacto</a>
-        </nav>
-      </header>
+      <Header />
 
       <section className="gps-section">
         <div className="gps-container">
@@ -235,8 +225,20 @@ export default function Contacto() {
             </div>
           </form>
           <div className="contact-side">
-            <div className="map-placeholder" />
-            <div className="work-photo" />
+            <div className="contact-image-container">
+              <img 
+                src="/images/contacto/contacto 1.jpg" 
+                alt="Contacto HMD Service Chile" 
+                className="contact-image"
+              />
+            </div>
+            <div className="contact-image-container">
+              <img 
+                src="/images/contacto/contacto 2.jpg" 
+                alt="Equipos y servicios HMD" 
+                className="contact-image"
+              />
+            </div>
             <div className="instagram-container">
               <a 
                 href="https://www.instagram.com/hmd.chile.spa?igsh=YWhxbDNvMDM0Zmxj" 

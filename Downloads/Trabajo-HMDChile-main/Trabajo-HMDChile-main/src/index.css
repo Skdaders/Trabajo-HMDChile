@@ -75,6 +75,56 @@ header.topbar {
 .nav a:hover { filter:brightness(0.95); }
 .nav .btn { background:#a51e1e; color:#fff; }
 
+/* Botón hamburguesa */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1001;
+  position: relative;
+}
+
+.menu-toggle span {
+  width: 30px;
+  height: 3px;
+  background: #fff;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+
+.menu-toggle.active span:nth-child(1) {
+  transform: rotate(45deg) translate(8px, 8px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(8px, -8px);
+}
+
+/* Overlay para el menú móvil */
+.menu-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
 /* Hero + carrusel */
 .hero { 
   background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); 
@@ -87,7 +137,7 @@ header.topbar {
 }
 
 /* Bloque informativo */
-.info { width:90%; max-width:980px; margin:24px auto; }
+.info { width:90%; max-width:980px; margin:40px auto 32px; }
 .info-card { display:grid; grid-template-columns: 1.2fr 1fr; gap:16px; background:#fff; border-radius:6px; box-shadow:0 1px 4px rgba(0,0,0,.12); overflow:hidden; }
 
 .info-content { padding:18px; display:flex; flex-direction:column; justify-content:center; }
@@ -109,7 +159,7 @@ header.topbar {
 .info-text { margin:0; color:#444; line-height:1.55; font-size:14px; }
 
 /* Grilla de servicios */
-.services { width:90%; max-width:1200px; margin:32px auto; display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:24px; }
+.services { width:90%; max-width:1200px; margin:40px auto 32px; display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:24px; }
 .service-card { background:#fff; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,.08); padding:32px 24px; display:flex; flex-direction:column; align-items:center; gap:16px; text-align:center; position:relative; cursor:pointer; transition:all 0.3s ease; border:1px solid #f0f0f0; }
 .service-card:hover { transform:translateY(-4px); box-shadow:0 8px 25px rgba(0,0,0,.15); border-color:#e0e0e0; }
 .service-icon { font-size:48px; margin-bottom:8px; filter:grayscale(0.2); transition:all 0.3s ease; }
@@ -127,20 +177,24 @@ header.topbar {
 .service-card:hover .service-tooltip { opacity:1; visibility:visible; }
 
 /* Sección media */
-.about { width:90%; max-width:980px; margin:24px auto; }
+.about { width:90%; max-width:1200px; margin:32px auto; }
 .about-media { 
-  height:220px; 
+  height: auto;
+  min-height: 400px;
+  max-height: 600px;
   background:#bbb; 
-  border-radius:6px; 
-  box-shadow:0 1px 4px rgba(0,0,0,.12);
+  border-radius:8px; 
+  box-shadow:0 2px 8px rgba(0,0,0,.12);
   overflow: hidden;
   position: relative;
 }
 .about-image {
   width: 100%;
   height: 100%;
+  min-height: 400px;
   object-fit: cover;
   object-position: center;
+  display: block;
 }
 
 /* Quienes somos */
@@ -148,124 +202,147 @@ header.topbar {
 .section-title { text-align:center; margin:0 0 12px; font-weight:800; }
 .who-intro p { margin:0 0 16px; color:#333; line-height:1.6; font-size:14px; }
 .section-subtitle { text-align:center; margin:12px 0; font-weight:700; }
+/* Contenedor de certificados - Diseño profesional */
 .cert-container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  align-items: start;
-}
-.cert-left {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 32px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Certificado principal - Centrado arriba */
+.cert-main-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
   align-items: center;
 }
+
 .cert-main {
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
+  max-width: 800px;
 }
+
 .cert-main-image {
   width: 100%;
-  max-width: 500px;
+  max-width: 600px;
   height: auto;
   object-fit: contain;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
 }
-.cert-employees {
+
+.cert-main-image:hover {
+  transform: scale(1.02);
+}
+
+/* Grid de certificados individuales - 2x2 */
+.cert-employees-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  width: 100%;
 }
-.cert-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
+
 .cert-card { 
-  background:#fff; 
-  border:2px solid #ddd; 
-  border-radius:8px; 
-  padding: 29px;
-  display:flex; 
-  flex-direction:column; 
-  align-items:center; 
-  justify-content:center;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  background: #fff; 
+  border: 1px solid #e0e7ff;
+  border-radius: 12px; 
+  padding: 24px;
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  min-height: 280px;
 }
+
+.cert-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  border-color: #a51e1e;
+}
+
 .cert-image {
   width: 100%;
-  max-width: 350px;
+  max-width: 100%;
   height: auto;
+  max-height: 220px;
   object-fit: contain;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
+  border-radius: 8px;
 }
-.cert-image-humberto-hijo {
-  /* TAMAÑO - Modifica estos valores para cambiar el tamaño */
-  max-width: 1500px;      /* Ajusta este valor para cambiar el ancho (ej: 300px, 350px, 400px, 450px, 500px) */
-  width: auto;           /* Cambia a un valor fijo (ej: width: 500px;) para tamaño exacto */
-  height: auto;          /* Cambia a un valor fijo (ej: height: 600px;) para altura exacta */
-  min-width: 0px;
-  min-height: 0px;
-  
-  /* TAMAÑO ALTERNATIVO - Descomenta y usa estos si quieres tamaño fijo */
-  /* width: 500px; */
-  /* height: 600px; */
-  /* max-width: none; */
-  
-  /* CENTRADO Y POSICIÓN - Modifica estos valores */
-  display: block;
-  margin-left: auto;     /* Centra horizontalmente - cambia a 0px para desactivar */
-  margin-right: auto;    /* Centra horizontalmente - cambia a 0px para desactivar */
-  margin-top: -16px;      /* Mover arriba (valores negativos) o abajo (valores positivos) */
-  margin-bottom: 0px;    /* Espacio abajo */
-  
-  /* POSICIÓN MANUAL - Si margin-left/right auto no funciona, usa estos */
-  /* margin-left: 50px;   Mover a la derecha */
-  /* margin-left: -50px;  Mover a la izquierda */
-  
-  /* TRANSFORM - Para ajustes finos de posición */
-  transform: translate(1px, 10px); /* translate(X, Y) - X: izquierda(-) derecha(+), Y: arriba(-) abajo(+) */
-  
-  /* ESCALA - Para agrandar/achicar proporcionalmente */
-  /* transform: scale(1.2);  Agranda 20% */
-  /* transform: scale(0.8);  Achica 20% */
-  /* Puedes combinar: transform: translate(10px, 10px) scale(1.1); */
-}
+
 .cert-name {
   font-weight: 700;
   color: #333;
-  font-size: 16px;
+  font-size: 18px;
   margin-top: 8px;
+  text-align: center;
 }
 .cert-brand { font-weight:800; color:#c00; margin-bottom:6px; }
 .cert-body { color:#555; font-size:13px; }
-.founder-note { text-align:center; margin:16px 0; font-size:12px; color:#666; }
-.photo-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:16px; }
+
+/* Sección del Fundador */
+.founder-section {
+  width: 100%;
+  max-width: 1200px;
+  margin: 48px auto 32px;
+  padding: 0 20px;
+}
+
+.founder-title {
+  text-align: center;
+  margin: 0 0 32px;
+  font-weight: 700;
+  font-size: 24px;
+  color: #333;
+}
+
+.photo-grid { 
+  display: grid; 
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 24px;
+  width: 100%;
+}
+
 .photo { 
-  min-height:220px; 
-  background:#fff; 
-  border-radius:6px; 
-  box-shadow:0 1px 4px rgba(0,0,0,.12);
+  min-height: 300px;
+  background: #fff; 
+  border-radius: 12px; 
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 10px;
+  padding: 20px;
   box-sizing: border-box;
+  transition: all 0.3s ease;
+  border: 1px solid #f0f0f0;
 }
+
+.photo:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  border-color: #e0e0e0;
+}
+
 .photo-image {
   width: 100%;
-  height: auto;
+  height: 100%;
   max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
   object-position: center;
   display: block;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  transform: translateZ(0);
-  -webkit-transform: translateZ(0);
+  border-radius: 8px;
 }
 
 /* Sección de colaboradores */
@@ -347,10 +424,167 @@ header.topbar {
 }
 
 /* Clientes */
-.clients { width:90%; max-width:980px; margin:24px auto 8px; }
-.section-heading { margin:0 0 12px; text-align:center; font-weight:700; }
+.clients { width:90%; max-width:1200px; margin:40px auto 60px; }
+.section-heading { margin:0 0 24px; text-align:center; font-weight:700; font-size:24px; color:#333; }
 .clients-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:12px; }
 .client-logo { background:#fff; border:2px solid #e5e5e5; border-radius:6px; height:96px; display:flex; align-items:center; justify-content:center; font-weight:700; color:#333; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+
+/* Carrusel de Clientes - Estilo similar a destapes */
+.clients-carousel-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  padding: 20px 0;
+}
+
+.clients-carousel-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 0 50px;
+}
+
+.clients-carousel-slides {
+  display: flex;
+  width: 100%;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.clients-carousel-slide {
+  min-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  box-sizing: border-box;
+}
+
+.clients-grid-slide {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.client-logo-card {
+  background: #fff;
+  border: 1px solid #e0e7ff;
+  border-radius: 12px;
+  padding: 40px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 220px;
+  min-height: 220px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.client-logo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  border-color: #a51e1e;
+}
+
+.client-logo-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+.client-logo-image {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  min-height: 120px;
+  object-fit: contain;
+  filter: grayscale(0);
+  transition: all 0.3s ease;
+}
+
+.client-logo-card:hover .client-logo-image {
+  transform: scale(1.08);
+}
+
+/* Navigation arrows para carrusel de clientes - Estilo más discreto */
+.clients-carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.95);
+  color: #333;
+  border: 1px solid #e0e7ff;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.clients-carousel-arrow:hover {
+  background: #fff;
+  border-color: #a51e1e;
+  color: #a51e1e;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 4px 12px rgba(165, 30, 30, 0.2);
+}
+
+.clients-carousel-arrow-left {
+  left: 0;
+}
+
+.clients-carousel-arrow-right {
+  right: 0;
+}
+
+/* Dots indicator para carrusel de clientes - Estilo mejorado */
+.clients-carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 30px 0 10px;
+  background: transparent;
+}
+
+.clients-carousel-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  background: #d1d5db;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.clients-carousel-dot:hover {
+  background: #9ca3af;
+  transform: scale(1.2);
+}
+
+.clients-carousel-dot.active {
+  background: #a51e1e;
+  transform: scale(1.3);
+  width: 32px;
+  border-radius: 6px;
+}
 
 /* Footer */
 .footer { 
@@ -448,12 +682,37 @@ header.topbar {
 .map-placeholder { height:220px; background:#bbb; border:4px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,.2); }
 .work-photo { height:220px; background:#bbb; border-radius:6px; box-shadow:0 1px 4px rgba(0,0,0,.12); }
 
+/* Imágenes de contacto */
+.contact-image-container {
+  height: 280px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  margin-bottom: 20px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  transition: all 0.3s ease;
+}
+
+.contact-image-container:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.contact-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
 /* Icono de Instagram en la columna derecha */
 .instagram-container {
   display: flex;
   justify-content: flex-start;
   align-items: center;
-  margin-top: 16px;
+  margin-top: 8px;
   padding-left: 20px;
 }
 
@@ -508,6 +767,11 @@ header.topbar {
   .gps-section { width:95%; }
   .map-container { margin:0 15px 15px; }
   .location-info { padding:0 15px 15px; }
+  
+  .contact-image-container {
+    height: 240px;
+    margin-bottom: 18px;
+  }
 }
 
 /* Responsive */
@@ -515,9 +779,108 @@ header.topbar {
   .hero {
     min-height: 650px;
   }
+
+  /* Carrusel de clientes en tablets */
+  .clients-grid-slide {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+  }
+
+  .client-logo-card {
+    height: 200px;
+    min-height: 200px;
+    padding: 35px 25px;
+  }
 }
 
 @media (max-width: 768px) {
+  /* Menú hamburguesa en móvil */
+  .menu-toggle {
+    display: flex;
+  }
+
+  .menu-overlay {
+    display: block;
+    opacity: 1;
+  }
+
+  /* Carrusel de clientes responsive */
+  .clients-carousel-wrapper {
+    padding: 0 40px;
+  }
+
+  .clients-grid-slide {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+  }
+
+  .client-logo-card {
+    height: 180px;
+    min-height: 180px;
+    padding: 35px 25px;
+  }
+
+  .clients-carousel-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+
+  .clients-carousel-arrow-left {
+    left: 5px;
+  }
+
+  .clients-carousel-arrow-right {
+    right: 5px;
+  }
+
+  .clients-carousel-dots {
+    padding: 25px 0 8px;
+  }
+
+  .nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    background: #333;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 80px 20px 20px;
+    gap: 0;
+    transition: right 0.3s ease;
+    z-index: 1000;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.3);
+    overflow-y: auto;
+  }
+
+  .nav.nav-open {
+    right: 0;
+  }
+
+  .nav a {
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 8px;
+    text-align: left;
+    border-radius: 6px;
+    font-size: 16px;
+    display: block;
+  }
+
+  .topbar {
+    position: relative;
+    padding: 8px 20px;
+  }
+
+  .brand-logo-image {
+    height: 100px;
+    max-width: 200px;
+    margin: 0;
+  }
+
   .hero {
     min-height: 600px;
   }
@@ -536,20 +899,54 @@ header.topbar {
   }
   
   .cert-container {
-    grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 24px;
+  }
+  
+  .cert-main {
+    max-width: 100%;
   }
   
   .cert-main-image {
     max-width: 100%;
+    border-radius: 10px;
   }
   
-  .cert-employees {
-    gap: 12px;
+  .cert-employees-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  
+  .cert-card {
+    min-height: 260px;
+    padding: 20px;
   }
   
   .cert-image {
-    max-width: 100%;
+    max-height: 200px;
+  }
+  
+  .cert-name {
+    font-size: 16px;
+  }
+
+  /* Sección del Fundador en tablet */
+  .founder-section {
+    margin: 40px auto 28px;
+    padding: 0 15px;
+  }
+
+  .founder-title {
+    font-size: 22px;
+    margin-bottom: 24px;
+  }
+
+  .photo-grid {
+    gap: 20px;
+  }
+
+  .photo {
+    min-height: 280px;
+    padding: 15px;
   }
   
   .collaborators-logos {
@@ -596,6 +993,64 @@ header.topbar {
 }
 
 @media (max-width: 480px) {
+  .nav {
+    width: 100%;
+    right: -100%;
+  }
+
+  .nav.nav-open {
+    right: 0;
+  }
+
+  .brand-logo-image {
+    height: 80px;
+    max-width: 150px;
+  }
+
+  /* Carrusel de clientes en móvil pequeño */
+  .clients-carousel-wrapper {
+    padding: 0 35px;
+  }
+
+  .clients-grid-slide {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .client-logo-card {
+    height: 160px;
+    min-height: 160px;
+    padding: 30px 20px;
+  }
+
+  .clients-carousel-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  .clients-carousel-arrow-left {
+    left: 0;
+  }
+
+  .clients-carousel-arrow-right {
+    right: 0;
+  }
+
+  .clients-carousel-dots {
+    padding: 20px 0 8px;
+    gap: 8px;
+  }
+
+  .clients-carousel-dot {
+    width: 10px;
+    height: 10px;
+  }
+
+  .clients-carousel-dot.active {
+    width: 24px;
+  }
+
   .hero {
     min-height: 450px;
   }
@@ -657,5 +1112,49 @@ header.topbar {
   .footer-logo-true {
     height: 100px;
     max-width: 170px;
+  }
+
+  /* Certificados en móvil pequeño */
+  .cert-container {
+    gap: 20px;
+  }
+
+  .cert-employees-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .cert-card {
+    min-height: 240px;
+    padding: 18px;
+  }
+
+  .cert-image {
+    max-height: 180px;
+  }
+
+  .cert-name {
+    font-size: 16px;
+  }
+
+  /* Sección del Fundador en móvil pequeño */
+  .founder-section {
+    margin: 32px auto 24px;
+    padding: 0 10px;
+  }
+
+  .founder-title {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+
+  .photo-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .photo {
+    min-height: 250px;
+    padding: 12px;
   }
 }
